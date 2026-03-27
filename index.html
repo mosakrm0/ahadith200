@@ -1,0 +1,966 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>المختارة من الصحيحين — 200 حديث</title>
+    <meta name="description" content="مجموعة مختارة من 200 حديث من صحيح البخاري وصحيح مسلم">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400;1,700&family=Cairo:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        /* ═══════════════════════════════════════════════
+           CSS VARIABLES — Theming with sage green + gold
+           ═══════════════════════════════════════════════ */
+        :root {
+            --bg-primary: #faf8f3;
+            --bg-secondary: #ffffff;
+            --bg-header: rgba(250, 248, 243, 0.92);
+            --text-primary: #2d2d2d;
+            --text-secondary: #6b6b6b;
+            --text-muted: #9a9a9a;
+            --sage: #7c9a6e;
+            --sage-light: #e8f0e4;
+            --sage-dark: #5a7a4e;
+            --gold: #c8a951;
+            --gold-light: #f5f0dc;
+            --gold-dark: #9a7b1a;
+            --border: rgba(124, 154, 110, 0.15);
+            --border-strong: rgba(124, 154, 110, 0.25);
+            --card-shadow: 0 1px 8px rgba(0, 0, 0, 0.05), 0 0 1px rgba(0, 0, 0, 0.08);
+            --card-shadow-hover: 0 4px 20px rgba(0, 0, 0, 0.08), 0 0 1px rgba(0, 0, 0, 0.1);
+            --radius: 16px;
+            --radius-sm: 10px;
+            --font-ui: 'Cairo', sans-serif;
+            --font-hadith: 'Amiri', serif;
+        }
+
+        .dark {
+            --bg-primary: #1a1a2e;
+            --bg-secondary: #22223a;
+            --bg-header: rgba(26, 26, 46, 0.92);
+            --text-primary: #e4e4e8;
+            --text-secondary: #a0a0b0;
+            --text-muted: #6a6a80;
+            --sage: #8fb87e;
+            --sage-light: rgba(143, 184, 126, 0.12);
+            --sage-dark: #a8d49a;
+            --gold: #d4b85a;
+            --gold-light: rgba(212, 184, 90, 0.1);
+            --gold-dark: #e8cc70;
+            --border: rgba(143, 184, 126, 0.12);
+            --border-strong: rgba(143, 184, 126, 0.2);
+            --card-shadow: 0 1px 8px rgba(0, 0, 0, 0.25), 0 0 1px rgba(0, 0, 0, 0.3);
+            --card-shadow-hover: 0 4px 20px rgba(0, 0, 0, 0.35), 0 0 1px rgba(0, 0, 0, 0.3);
+        }
+
+        /* ═══════════════════════════
+           RESET & BASE
+           ═══════════════════════════ */
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+        html {
+            scroll-behavior: smooth;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        body {
+            font-family: var(--font-ui);
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            min-height: 100vh;
+            transition: background-color 0.5s ease, color 0.4s ease;
+            line-height: 1.6;
+        }
+
+        /* ═══════════════════════════
+           SCROLLBAR
+           ═══════════════════════════ */
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: var(--sage); border-radius: 10px; opacity: 0.5; }
+
+        /* ═══════════════════════════
+           HEADER
+           ═══════════════════════════ */
+        .app-header {
+            position: sticky;
+            top: 0;
+            z-index: 50;
+            background: var(--bg-header);
+            backdrop-filter: blur(20px) saturate(1.4);
+            -webkit-backdrop-filter: blur(20px) saturate(1.4);
+            border-bottom: 1px solid var(--border);
+            transition: background-color 0.5s ease, border-color 0.4s ease;
+        }
+
+        .header-inner {
+            max-width: 720px;
+            margin: 0 auto;
+            padding: 16px 20px;
+        }
+
+        .header-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 14px;
+        }
+
+        .app-title {
+            font-family: var(--font-ui);
+            font-size: 1.55rem;
+            font-weight: 800;
+            color: var(--sage);
+            letter-spacing: -0.01em;
+            transition: color 0.4s ease;
+        }
+
+        .app-title .ornament {
+            color: var(--gold);
+            font-weight: 400;
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .icon-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            border: 1.5px solid var(--border-strong);
+            border-radius: 12px;
+            background: var(--bg-secondary);
+            color: var(--text-secondary);
+            cursor: pointer;
+            transition: transform 0.2s ease, background-color 0.3s ease, border-color 0.3s ease, color 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .icon-btn:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+            border-color: var(--sage);
+            color: var(--sage);
+        }
+
+        .icon-btn:active {
+            transform: scale(0.93);
+        }
+
+        .icon-btn.fav-active {
+            background: #fef2f2;
+            border-color: #fca5a5;
+            color: #ef4444;
+        }
+
+        .dark .icon-btn.fav-active {
+            background: rgba(239, 68, 68, 0.12);
+            border-color: rgba(239, 68, 68, 0.4);
+        }
+
+        .icon-btn svg { width: 18px; height: 18px; }
+
+        /* Search */
+        .search-wrap {
+            position: relative;
+        }
+
+        .search-icon {
+            position: absolute;
+            right: 14px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 18px;
+            height: 18px;
+            color: var(--text-muted);
+            transition: color 0.3s ease, transform 0.3s ease;
+            pointer-events: none;
+        }
+
+        .search-input {
+            width: 100%;
+            padding: 11px 42px 11px 16px;
+            border: 1.5px solid var(--border-strong);
+            border-radius: var(--radius-sm);
+            background: var(--bg-secondary);
+            color: var(--text-primary);
+            font-family: var(--font-ui);
+            font-size: 0.88rem;
+            outline: none;
+            transition: border-color 0.3s ease, box-shadow 0.3s ease, background-color 0.4s ease;
+        }
+
+        .search-input::placeholder {
+            color: var(--text-muted);
+        }
+
+        .search-input:focus {
+            border-color: var(--sage);
+            box-shadow: 0 0 0 3px rgba(124, 154, 110, 0.12);
+        }
+
+        .search-input:focus ~ .search-icon {
+            color: var(--sage);
+            transform: translateY(-50%) scale(1.1);
+        }
+
+        /* ═══════════════════════════
+           CONTENT
+           ═══════════════════════════ */
+        .app-main {
+            max-width: 720px;
+            margin: 0 auto;
+            padding: 20px 20px 0;
+        }
+
+        .result-count {
+            text-align: center;
+            font-size: 0.82rem;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+            font-weight: 400;
+            transition: color 0.4s ease;
+        }
+
+        /* ═══════════════════════════
+           CARDS CONTAINER
+           ═══════════════════════════ */
+        .cards-container {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            min-height: 200px;
+        }
+
+        .cards-container.is-transitioning {
+            opacity: 0;
+            transform: translateY(8px);
+        }
+
+        .cards-container.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+            transition: opacity 0.3s ease, transform 0.3s ease;
+        }
+
+        /* ═══════════════════════════
+           HADITH CARD
+           ═══════════════════════════ */
+        .hadith-card {
+            background: var(--bg-secondary);
+            border-radius: var(--radius);
+            border: 1px solid var(--border);
+            box-shadow: var(--card-shadow);
+            padding: 22px 24px;
+            transition: transform 0.25s ease, box-shadow 0.25s ease, background-color 0.5s ease, border-color 0.4s ease;
+            will-change: transform;
+            animation: cardSlideIn 0.35s ease-out both;
+        }
+
+        .hadith-card:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--card-shadow-hover);
+        }
+
+        @keyframes cardSlideIn {
+            from { opacity: 0; transform: translateY(12px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+
+        .card-header {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            margin-bottom: 12px;
+        }
+
+        /* Badge */
+        .hadith-badge {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 38px;
+            height: 38px;
+            border-radius: 12px;
+            background: var(--sage-light);
+            border: 1.5px solid var(--border-strong);
+            color: var(--sage);
+            font-size: 0.85rem;
+            font-weight: 700;
+            flex-shrink: 0;
+            transition: background-color 0.3s ease, border-color 0.3s ease;
+        }
+
+        .card-actions {
+            display: flex;
+            gap: 4px;
+        }
+
+        .card-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 36px;
+            height: 36px;
+            border: none;
+            border-radius: 10px;
+            background: transparent;
+            color: var(--text-muted);
+            cursor: pointer;
+            transition: background-color 0.2s ease, color 0.2s ease, transform 0.15s ease;
+        }
+
+        .card-btn:hover {
+            background: var(--sage-light);
+            color: var(--sage);
+        }
+
+        .card-btn:active {
+            transform: scale(0.9);
+        }
+
+        .card-btn svg { width: 18px; height: 18px; }
+
+        .card-btn.fav-on {
+            color: #ef4444;
+        }
+
+        .card-btn.fav-on:hover {
+            background: #fef2f2;
+        }
+
+        .dark .card-btn.fav-on:hover {
+            background: rgba(239, 68, 68, 0.12);
+        }
+
+        .card-btn.copied {
+            color: var(--sage);
+        }
+
+        /* Narrator */
+        .narrator {
+            font-family: var(--font-ui);
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--sage);
+            line-height: 1.7;
+            margin-bottom: 10px;
+            transition: color 0.4s ease;
+        }
+
+        /* Hadith text */
+        .hadith-text {
+            font-family: var(--font-hadith);
+            font-size: 1.2rem;
+            line-height: 2.2;
+            color: var(--text-primary);
+            margin-bottom: 16px;
+            transition: color 0.4s ease;
+        }
+
+        @media (min-width: 640px) {
+            .hadith-text { font-size: 1.35rem; line-height: 2.25; }
+        }
+
+        /* Source */
+        .source-line {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding-top: 14px;
+            border-top: 1px solid var(--border);
+            transition: border-color 0.4s ease;
+        }
+
+        .source-icon {
+            width: 16px;
+            height: 16px;
+            color: var(--gold);
+            opacity: 0.6;
+            flex-shrink: 0;
+        }
+
+        .source-text {
+            font-size: 0.78rem;
+            color: var(--text-muted);
+            transition: color 0.4s ease;
+        }
+
+        /* ═══════════════════════════
+           PAGINATION
+           ═══════════════════════════ */
+        .pagination {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            padding: 28px 0 12px;
+            flex-wrap: wrap;
+        }
+
+        .page-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-width: 40px;
+            height: 40px;
+            padding: 0 12px;
+            border: 1.5px solid var(--border-strong);
+            border-radius: var(--radius-sm);
+            background: var(--bg-secondary);
+            color: var(--text-secondary);
+            font-family: var(--font-ui);
+            font-size: 0.85rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s ease, background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .page-btn:hover:not(:disabled):not(.active) {
+            border-color: var(--sage);
+            color: var(--sage);
+            transform: translateY(-1px);
+            box-shadow: 0 2px 6px rgba(0,0,0,0.06);
+        }
+
+        .page-btn:active:not(:disabled) {
+            transform: scale(0.95);
+        }
+
+        .page-btn:disabled {
+            opacity: 0.35;
+            cursor: not-allowed;
+        }
+
+        .page-btn.active {
+            background: var(--sage);
+            border-color: var(--sage);
+            color: #fff;
+            box-shadow: 0 2px 8px rgba(124, 154, 110, 0.3);
+        }
+
+        .page-ellipsis {
+            padding: 0 4px;
+            color: var(--text-muted);
+            font-size: 0.85rem;
+        }
+
+        /* ═══════════════════════════
+           FOOTER
+           ═══════════════════════════ */
+        .app-footer {
+            border-top: 1px solid var(--border);
+            margin-top: 32px;
+            transition: border-color 0.4s ease;
+        }
+
+        .footer-inner {
+            max-width: 720px;
+            margin: 0 auto;
+            padding: 24px 20px;
+            text-align: center;
+        }
+
+        .footer-title {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            transition: color 0.4s ease;
+        }
+
+        .footer-title::before,
+        .footer-title::after {
+            content: '❖';
+            color: var(--gold);
+            margin: 0 10px;
+            font-size: 0.75em;
+            opacity: 0.7;
+        }
+
+        .footer-subtitle {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            opacity: 0.6;
+            margin-top: 6px;
+        }
+
+        /* ═══════════════════════════
+           TOAST
+           ═══════════════════════════ */
+        .toast-container {
+            position: fixed;
+            bottom: 24px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 100;
+            pointer-events: none;
+        }
+
+        .toast {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: var(--sage);
+            color: #fff;
+            padding: 10px 20px;
+            border-radius: 12px;
+            font-family: var(--font-ui);
+            font-size: 0.85rem;
+            font-weight: 600;
+            box-shadow: 0 4px 20px rgba(124, 154, 110, 0.35);
+            opacity: 0;
+            transform: translateY(12px);
+            transition: opacity 0.3s ease, transform 0.3s ease;
+        }
+
+        .toast.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .toast svg { width: 16px; height: 16px; }
+
+        /* ═══════════════════════════
+           SCROLL-TO-TOP
+           ═══════════════════════════ */
+        .scroll-top-btn {
+            position: fixed;
+            bottom: 24px;
+            left: 24px;
+            width: 44px;
+            height: 44px;
+            border: none;
+            border-radius: 14px;
+            background: var(--sage);
+            color: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 4px 16px rgba(124, 154, 110, 0.3);
+            opacity: 0;
+            transform: translateY(12px);
+            transition: opacity 0.3s ease, transform 0.3s ease, background-color 0.2s ease;
+            pointer-events: none;
+            z-index: 40;
+        }
+
+        .scroll-top-btn.visible {
+            opacity: 1;
+            transform: translateY(0);
+            pointer-events: auto;
+        }
+
+        .scroll-top-btn:hover {
+            background: var(--sage-dark);
+        }
+
+        .scroll-top-btn:active {
+            transform: scale(0.92);
+        }
+
+        .scroll-top-btn svg { width: 20px; height: 20px; }
+
+        /* ═══════════════════════════
+           EMPTY STATE
+           ═══════════════════════════ */
+        .empty-state {
+            text-align: center;
+            padding: 60px 20px;
+            color: var(--text-muted);
+        }
+
+        .empty-state svg {
+            width: 48px;
+            height: 48px;
+            margin-bottom: 16px;
+            opacity: 0.4;
+        }
+
+        .empty-state p {
+            font-size: 0.95rem;
+        }
+
+        /* ═══════════════════════════
+           RESPONSIVE
+           ═══════════════════════════ */
+        @media (max-width: 480px) {
+            .app-title { font-size: 1.3rem; }
+            .hadith-card { padding: 18px 16px; }
+            .header-inner { padding: 12px 16px; }
+            .app-main { padding: 16px 16px 0; }
+            .hadith-text { font-size: 1.1rem; line-height: 2.1; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header class="app-header">
+        <div class="header-inner">
+            <div class="header-top">
+                <h1 class="app-title">
+                    <span class="ornament">﴿</span> المختارة من الصحيحين <span class="ornament">﴾</span>
+                </h1>
+                <div class="header-actions">
+                    <button id="favFilterBtn" class="icon-btn" onclick="toggleFavFilter()" title="المفضلة فقط" aria-label="تصفية المفضلة">
+                        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/></svg>
+                    </button>
+                    <button id="themeBtn" class="icon-btn" onclick="toggleTheme()" title="تبديل السمة" aria-label="تبديل الوضع الداكن">
+                        <svg id="sunIcon" class="hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><circle cx="12" cy="12" r="5"/><path d="M12 1v2m0 18v2M4.22 4.22l1.42 1.42m12.72 12.72l1.42 1.42M1 12h2m18 0h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+                        <svg id="moonIcon" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>
+                    </button>
+                </div>
+            </div>
+            <div class="search-wrap">
+                <input id="searchInput" class="search-input" type="text" placeholder="ابحث بالنص أو الراوي..." autocomplete="off">
+                <svg class="search-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+            </div>
+        </div>
+    </header>
+
+    <!-- Content -->
+    <main class="app-main">
+        <p id="resultCount" class="result-count"></p>
+        <div id="hadithContainer" class="cards-container is-visible"></div>
+        <nav id="pagination" class="pagination" aria-label="التنقل بين الصفحات"></nav>
+    </main>
+
+    <!-- Footer -->
+    <footer class="app-footer">
+        <div class="footer-inner">
+            <p class="footer-title">الأحاديث القصار — 200 حديث من الصحيحين</p>
+            <p class="footer-subtitle">من صحيح البخاري وصحيح مسلم</p>
+        </div>
+    </footer>
+
+    <!-- Toast -->
+    <div class="toast-container">
+        <div id="toast" class="toast">
+            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+            <span id="toastText">تم النسخ</span>
+        </div>
+    </div>
+
+    <!-- Scroll-to-top -->
+    <button id="scrollTopBtn" class="scroll-top-btn" onclick="scrollToTop()" aria-label="العودة للأعلى">
+        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M5 15l7-7 7 7"/></svg>
+    </button>
+
+    <script src="data.js"></script>
+    <script>
+    (() => {
+        'use strict';
+
+        // ─── Config ───
+        const PER_PAGE = 20;
+        const SEARCH_DEBOUNCE_MS = 250;
+        const STAGGER_MAX = 6;
+        const TOAST_DURATION = 2000;
+
+        // ─── State ───
+        let currentPage = 1;
+        let filteredHadiths = [...hadiths];
+        let favorites = JSON.parse(localStorage.getItem('hadith_favs') || '[]');
+        let showFavsOnly = false;
+        let searchTimer = null;
+        let toastTimer = null;
+
+        // ─── DOM refs ───
+        const $ = id => document.getElementById(id);
+        const container = $('hadithContainer');
+        const pagEl = $('pagination');
+        const resultEl = $('resultCount');
+        const searchInput = $('searchInput');
+        const favFilterBtn = $('favFilterBtn');
+        const toastEl = $('toast');
+        const toastText = $('toastText');
+        const scrollTopBtn = $('scrollTopBtn');
+        const sunIcon = $('sunIcon');
+        const moonIcon = $('moonIcon');
+
+        // ═══════════════════════════
+        //  THEME
+        // ═══════════════════════════
+        function initTheme() {
+            const saved = localStorage.getItem('hadith_theme');
+            if (saved === 'dark' || (!saved && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+                document.documentElement.classList.add('dark');
+                sunIcon.classList.remove('hidden');
+                moonIcon.classList.add('hidden');
+            }
+        }
+
+        function toggleTheme() {
+            const html = document.documentElement;
+            html.classList.toggle('dark');
+            const isDark = html.classList.contains('dark');
+            localStorage.setItem('hadith_theme', isDark ? 'dark' : 'light');
+            sunIcon.classList.toggle('hidden', !isDark);
+            moonIcon.classList.toggle('hidden', isDark);
+        }
+
+        // ═══════════════════════════
+        //  SEARCH (debounced)
+        // ═══════════════════════════
+        searchInput.addEventListener('input', () => {
+            clearTimeout(searchTimer);
+            searchTimer = setTimeout(() => {
+                currentPage = 1;
+                applyFilters();
+            }, SEARCH_DEBOUNCE_MS);
+        });
+
+        function applyFilters() {
+            const q = searchInput.value.trim();
+            filteredHadiths = hadiths.filter(h => {
+                const matchText = !q || h.text.includes(q) || h.narrator.includes(q) || h.source.includes(q);
+                const matchFav = !showFavsOnly || favorites.includes(h.id);
+                return matchText && matchFav;
+            });
+            renderWithTransition();
+        }
+
+        // ═══════════════════════════
+        //  FAVORITES
+        // ═══════════════════════════
+        window.toggleFav = function(id) {
+            const idx = favorites.indexOf(id);
+            if (idx > -1) favorites.splice(idx, 1);
+            else favorites.push(id);
+            localStorage.setItem('hadith_favs', JSON.stringify(favorites));
+            renderCards();
+            renderPagination();
+        };
+
+        function toggleFavFilter() {
+            showFavsOnly = !showFavsOnly;
+            favFilterBtn.classList.toggle('fav-active', showFavsOnly);
+            currentPage = 1;
+            applyFilters();
+        }
+        window.toggleFavFilter = toggleFavFilter;
+
+        // ═══════════════════════════
+        //  COPY & SHARE
+        // ═══════════════════════════
+        window.copyHadith = function(id) {
+            const h = hadiths.find(x => x.id === id);
+            if (!h) return;
+            const text = `${h.narrator}\n${h.text}\n${h.source}`;
+            navigator.clipboard.writeText(text).then(() => {
+                // Animate the copy button
+                const btn = document.querySelector(`[data-copy="${id}"]`);
+                if (btn) {
+                    btn.classList.add('copied');
+                    setTimeout(() => btn.classList.remove('copied'), 1200);
+                }
+                showToast('تم النسخ ✓');
+            });
+        };
+
+        window.shareHadith = function(id) {
+            const h = hadiths.find(x => x.id === id);
+            if (!h) return;
+            const text = `${h.narrator}\n${h.text}\n${h.source}`;
+            if (navigator.share) {
+                navigator.share({ title: 'حديث شريف', text }).catch(() => {});
+            } else {
+                navigator.clipboard.writeText(text).then(() => showToast('تم النسخ للمشاركة ✓'));
+            }
+        };
+
+        // ═══════════════════════════
+        //  TOAST
+        // ═══════════════════════════
+        function showToast(msg) {
+            clearTimeout(toastTimer);
+            toastText.textContent = msg;
+            toastEl.classList.add('show');
+            toastTimer = setTimeout(() => toastEl.classList.remove('show'), TOAST_DURATION);
+        }
+
+        // ═══════════════════════════
+        //  SCROLL TO TOP
+        // ═══════════════════════════
+        window.addEventListener('scroll', () => {
+            scrollTopBtn.classList.toggle('visible', window.scrollY > 400);
+        }, { passive: true });
+
+        function scrollToTop() {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+        window.scrollToTop = scrollToTop;
+
+        // ═══════════════════════════
+        //  RENDER (with crossfade)
+        // ═══════════════════════════
+        function renderWithTransition() {
+            container.classList.remove('is-visible');
+            container.classList.add('is-transitioning');
+
+            // Wait for fade-out, then swap content
+            setTimeout(() => {
+                renderCards();
+                renderPagination();
+                updateResultCount();
+
+                // Trigger reflow, then fade in
+                void container.offsetHeight;
+                container.classList.remove('is-transitioning');
+                container.classList.add('is-visible');
+            }, 150);
+        }
+
+        function updateResultCount() {
+            const total = filteredHadiths.length;
+            const start = (currentPage - 1) * PER_PAGE;
+            const pageItems = filteredHadiths.slice(start, start + PER_PAGE);
+            resultEl.textContent = `عرض ${pageItems.length} من ${total} حديث`;
+        }
+
+        function renderCards() {
+            const total = filteredHadiths.length;
+            const totalPages = Math.ceil(total / PER_PAGE) || 1;
+            if (currentPage > totalPages) currentPage = totalPages;
+            const start = (currentPage - 1) * PER_PAGE;
+            const pageItems = filteredHadiths.slice(start, start + PER_PAGE);
+
+            updateResultCount();
+
+            // Build DOM with DocumentFragment
+            const frag = document.createDocumentFragment();
+
+            if (pageItems.length === 0) {
+                const empty = document.createElement('div');
+                empty.className = 'empty-state';
+                empty.innerHTML = `
+                    <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z"/></svg>
+                    <p>لا توجد نتائج</p>`;
+                frag.appendChild(empty);
+            } else {
+                pageItems.forEach((h, i) => {
+                    const isFav = favorites.includes(h.id);
+                    const delay = Math.min(i, STAGGER_MAX) * 40;
+
+                    const card = document.createElement('article');
+                    card.className = 'hadith-card';
+                    card.style.animationDelay = `${delay}ms`;
+
+                    card.innerHTML = `
+                        <div class="card-header">
+                            <span class="hadith-badge">${h.id}</span>
+                            <div class="card-actions">
+                                <button onclick="toggleFav(${h.id})" class="card-btn${isFav ? ' fav-on' : ''}" title="${isFav ? 'إزالة من المفضلة' : 'إضافة للمفضلة'}" aria-label="المفضلة">
+                                    <svg fill="${isFav ? 'currentColor' : 'none'}" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/></svg>
+                                </button>
+                                <button onclick="shareHadith(${h.id})" class="card-btn" title="مشاركة" aria-label="مشاركة الحديث">
+                                    <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z"/></svg>
+                                </button>
+                                <button onclick="copyHadith(${h.id})" class="card-btn" data-copy="${h.id}" title="نسخ الحديث" aria-label="نسخ">
+                                    <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+                                </button>
+                            </div>
+                        </div>
+                        <p class="narrator">${h.narrator}</p>
+                        <p class="hadith-text">${h.text}</p>
+                        <div class="source-line">
+                            <svg class="source-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
+                            <span class="source-text">${h.source}</span>
+                        </div>`;
+
+                    frag.appendChild(card);
+                });
+            }
+
+            container.innerHTML = '';
+            container.appendChild(frag);
+        }
+
+        // ═══════════════════════════
+        //  PAGINATION
+        // ═══════════════════════════
+        function renderPagination() {
+            const total = filteredHadiths.length;
+            const totalPages = Math.ceil(total / PER_PAGE) || 1;
+
+            if (totalPages <= 1) { pagEl.innerHTML = ''; return; }
+
+            const frag = document.createDocumentFragment();
+
+            // Prev
+            const prev = createPageBtn('السابق', currentPage - 1, currentPage === 1);
+            frag.appendChild(prev);
+
+            // Page numbers
+            const pages = getPageNumbers(currentPage, totalPages);
+            pages.forEach(p => {
+                if (p === '...') {
+                    const ell = document.createElement('span');
+                    ell.className = 'page-ellipsis';
+                    ell.textContent = '…';
+                    frag.appendChild(ell);
+                } else {
+                    const btn = createPageBtn(p, p, false, p === currentPage);
+                    frag.appendChild(btn);
+                }
+            });
+
+            // Next
+            const next = createPageBtn('التالي', currentPage + 1, currentPage === totalPages);
+            frag.appendChild(next);
+
+            pagEl.innerHTML = '';
+            pagEl.appendChild(frag);
+        }
+
+        function createPageBtn(label, page, disabled, active) {
+            const btn = document.createElement('button');
+            btn.className = 'page-btn' + (active ? ' active' : '');
+            btn.textContent = label;
+            btn.disabled = !!disabled;
+            if (!disabled && !active) {
+                btn.addEventListener('click', () => goPage(page));
+            }
+            return btn;
+        }
+
+        function goPage(p) {
+            const totalPages = Math.ceil(filteredHadiths.length / PER_PAGE);
+            if (p < 1 || p > totalPages) return;
+            currentPage = p;
+            renderWithTransition();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function getPageNumbers(current, total) {
+            if (total <= 7) return Array.from({ length: total }, (_, i) => i + 1);
+            const pages = [1];
+            if (current > 3) pages.push('...');
+            for (let i = Math.max(2, current - 1); i <= Math.min(total - 1, current + 1); i++) pages.push(i);
+            if (current < total - 2) pages.push('...');
+            pages.push(total);
+            return pages;
+        }
+
+        // ═══════════════════════════
+        //  THEME (global)
+        // ═══════════════════════════
+        window.toggleTheme = toggleTheme;
+
+        // ═══════════════════════════
+        //  INIT
+        // ═══════════════════════════
+        initTheme();
+        renderCards();
+        renderPagination();
+        updateResultCount();
+    })();
+    </script>
+</body>
+</html>
