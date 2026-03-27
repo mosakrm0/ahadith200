@@ -6,7 +6,7 @@ The interface is Arabic-first (RTL) and optimized for mobile and desktop, with s
 
 ## Live Demo
 
-- https://almo5tara.web.app/
+- almo5tara.web.app
 
 ## Overview
 
